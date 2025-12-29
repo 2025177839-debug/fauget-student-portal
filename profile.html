@@ -1,0 +1,275 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Profile Analytics | CDIM262</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    
+    <style>
+        :root { 
+            --glass-bg: rgba(255, 255, 255, 0.85);
+            --body-bg: #f0f2f5; 
+            --accent-gradient: linear-gradient(135deg, #7c3aed 0%, #6366f1 100%);
+            --purple-primary: #7c3aed;
+            --purple-soft: #f5f3ff;
+            --text-dark: #1e293b;
+            --text-muted: #64748b;
+            --card-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1);
+        }
+
+        /* IMMERSIVE DASHBOARD BACKGROUND */
+        body { 
+            background: linear-gradient(120deg, #fdfbfb 0%, #ebedee 100%);
+            color: var(--text-dark); 
+            font-family: 'Plus Jakarta Sans', sans-serif; 
+            min-height: 100vh;
+            margin: 0;
+        }
+
+        /* Decorative Background Blobs */
+        .bg-gradient-blob {
+            position: fixed;
+            z-index: -1;
+            filter: blur(100px);
+            border-radius: 50%;
+            opacity: 0.15;
+        }
+
+        .blob-1 { width: 600px; height: 600px; background: #7c3aed; top: -200px; right: -100px; }
+        .blob-2 { width: 500px; height: 500px; background: #6366f1; bottom: -100px; left: -100px; }
+
+        /* Sidebar Glassmorphism */
+        .sidebar { 
+            width: 280px; height: 100vh; 
+            background: var(--glass-bg); 
+            backdrop-filter: blur(20px); 
+            position: fixed; 
+            padding: 2.5rem 1.5rem; 
+            border-right: 1px solid rgba(255,255,255,0.5); 
+            z-index: 1000; 
+        }
+
+        .nav-link { color: var(--text-muted); padding: 1rem 1.2rem; border-radius: 16px; margin-bottom: 0.8rem; transition: 0.4s; display: flex; align-items: center; font-weight: 600; text-decoration: none; }
+        .nav-link:hover { background: white; color: var(--purple-primary); transform: translateX(5px); }
+        .nav-link.active { background: var(--accent-gradient); color: white !important; box-shadow: 0 10px 20px rgba(124, 58, 237, 0.2); }
+        
+        .main-content { margin-left: 280px; padding: 3rem; }
+
+        /* TABLE PERFECTION CSS */
+        .aesthetic-card { 
+            background: white; 
+            border-radius: 28px; 
+            padding: 2rem; 
+            border: 1px solid rgba(255,255,255,0.7); 
+            box-shadow: var(--card-shadow); 
+            height: 100%;
+        }
+
+        .table-custom {
+            width: 100%;
+            margin-bottom: 0;
+            table-layout: fixed; /* Ensures column widths are respected */
+        }
+
+        .table-custom td {
+            padding: 1.2rem 1rem;
+            vertical-align: middle;
+            border-bottom: 1px solid #f1f5f9;
+            word-wrap: break-word; /* Forces long text like emails to wrap */
+            overflow-wrap: break-word;
+            font-size: 0.95rem;
+        }
+
+        .table-label {
+            font-weight: 700;
+            color: var(--text-muted);
+            font-size: 0.75rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            width: 30%; /* Fixed width for labels */
+        }
+
+        /* Profile Banner */
+        .profile-banner { 
+            height: 200px; 
+            background: var(--accent-gradient); 
+            border-radius: 30px; 
+            position: relative; 
+            margin-bottom: 90px; 
+            overflow: visible;
+        }
+
+        .profile-pic { 
+            width: 160px; height: 160px; 
+            border-radius: 35px; 
+            border: 8px solid white; 
+            box-shadow: var(--card-shadow); 
+            object-fit: cover;
+            position: absolute;
+            bottom: -70px;
+            left: 40px;
+        }
+
+        .text-gradient { background: var(--accent-gradient); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
+        .chart-container { position: relative; height: 320px; width: 100%; }
+
+        @media (max-width: 992px) {
+            .sidebar { width: 80px; padding: 1.5rem 0.5rem; }
+            .sidebar span, .sidebar h4 { display: none; }
+            .main-content { margin-left: 80px; padding: 1.5rem; }
+            .table-label { width: 40%; }
+        }
+    </style>
+</head>
+<body>
+    <div class="bg-gradient-blob blob-1"></div>
+    <div class="bg-gradient-blob blob-2"></div>
+
+    <div class="sidebar">
+        <h4 class="fw-800 text-gradient mb-5 px-3">CDIM262</h4>
+        <nav class="nav flex-column">
+            <a class="nav-link" href="dashboard.html"><i class="fas fa-compass me-2"></i><span>Dashboard</span></a>
+            <a class="nav-link active" href="profile.html"><i class="fas fa-user-astronaut me-2"></i><span>Profile</span></a>
+            <a class="nav-link" href="courses.html"><i class="fas fa-layer-group me-2"></i><span>My Courses</span></a>
+            <a class="nav-link" href="student-card.html"><i class="fas fa-id-card-clip me-2"></i><span>Student Card</span></a>
+            <hr><a class="nav-link text-danger" href="index.html"><i class="fas fa-power-off me-2"></i><span>Logout</span></a>
+        </nav>
+    </div>
+
+    <div class="main-content">
+        <div class="profile-banner">
+            <img src="images/sarah pic.jpg" class="profile-pic">
+            <div style="position: absolute; bottom: -70px; left: 220px;">
+                <h2 class="fw-800 mb-0">Sarah Farina binti Suhaimi</h2>
+                <p class="text-muted fw-600">Science and Information System</p>
+            </div>
+        </div>
+
+        <div class="row g-4">
+            <div class="col-lg-6">
+                <div class="aesthetic-card">
+                    <h5 class="fw-800 mb-4"><i class="fas fa-id-badge me-2 text-primary"></i>Personal <span class="text-gradient">Records</span></h5>
+                    <table class="table-custom">
+                        <tr>
+                            <td class="table-label">Student ID</td>
+                            <td class="fw-bold">2025177839</td>
+                        </tr>
+                        <tr>
+                            <td class="table-label">University Email</td>
+                            <td class="fw-bold">2025177839@student.edu.my</td>
+                        </tr>
+                        <tr>
+                            <td class="table-label">Faculty</td>
+                            <td class="fw-bold">Faculty of Information Management (Machang)</td>
+                        </tr>
+                        <tr>
+                            <td class="table-label">Current CGPA</td>
+                            <td><span class="badge bg-primary rounded-pill">3.85 / 4.00</span></td>
+                        </tr>
+                    </table>
+                </div>
+            </div>
+
+            <div class="col-lg-6">
+                <div class="aesthetic-card">
+                    <h5 class="fw-800 mb-4"><i class="fas fa-chart-line me-2 text-primary"></i>GPA <span class="text-gradient">Analytics</span></h5>
+                    <div class="chart-container">
+                        <canvas id="profileGpaChart"></canvas>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-12">
+                <div class="aesthetic-card">
+                    <div class="row align-items-center">
+                        <div class="col-md-4 text-center">
+                            <h5 class="fw-800">Skill Distribution</h5>
+                            <p class="text-muted small">Based on semester credits</p>
+                            <div style="height: 250px;">
+                                <canvas id="radarChart"></canvas>
+                            </div>
+                        </div>
+                        <div class="col-md-8">
+                            <div class="table-responsive">
+                                <table class="table table-borderless align-middle">
+                                    <thead class="text-muted small fw-bold">
+                                        <tr>
+                                            <th>SKILLSET</th>
+                                            <th>PROGRESS</th>
+                                            <th>LEVEL</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr>
+                                            <td>Web Development</td>
+                                            <td><div class="progress" style="height: 8px;"><div class="progress-bar bg-primary" style="width: 85%"></div></div></td>
+                                            <td class="fw-bold text-primary">Advanced</td>
+                                        </tr>
+                                        <tr>
+                                            <td>Database Systems</td>
+                                            <td><div class="progress" style="height: 8px;"><div class="progress-bar bg-info" style="width: 70%"></div></div></td>
+                                            <td class="fw-bold text-info">Intermediate</td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // GPA Area Chart
+        const ctxGpa = document.getElementById('profileGpaChart').getContext('2d');
+        new Chart(ctxGpa, {
+            type: 'line',
+            data: {
+                labels: ['Sem 1', 'Sem 2', 'Sem 3', 'Sem 4'],
+                datasets: [{
+                    label: 'GPA',
+                    data: [3.5, 3.8, 3.7, 3.85],
+                    borderColor: '#7c3aed',
+                    backgroundColor: 'rgba(124, 58, 237, 0.1)',
+                    fill: true,
+                    tension: 0.4,
+                    borderWidth: 4,
+                    pointRadius: 6,
+                    pointBackgroundColor: '#fff',
+                    pointBorderColor: '#7c3aed'
+                }]
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: false,
+                plugins: { legend: { display: false } },
+                scales: {
+                    y: { min: 3, max: 4, grid: { color: '#f1f5f9' } },
+                    x: { grid: { display: false } }
+                }
+            }
+        });
+
+        // Radar Chart
+        const ctxRadar = document.getElementById('radarChart').getContext('2d');
+        new Chart(ctxRadar, {
+            type: 'radar',
+            data: {
+                labels: ['Coding', 'Design', 'Logic', 'Database', 'Admin'],
+                datasets: [{
+                    data: [85, 90, 75, 80, 70],
+                    backgroundColor: 'rgba(99, 102, 241, 0.2)',
+                    borderColor: '#6366f1',
+                    borderWidth: 2
+                }]
+            },
+            options: { maintainAspectRatio: false, plugins: { legend: { display: false } } }
+        });
+    </script>
+</body>
+</html>

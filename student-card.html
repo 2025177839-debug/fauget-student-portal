@@ -1,0 +1,229 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Digital ID | IMS566</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
+
+    <style>
+        :root { 
+            --glass-bg: rgba(255, 255, 255, 0.75); 
+            --body-bg: #f8fafc; 
+            --accent-gradient: linear-gradient(135deg, #7c3aed 0%, #6366f1 100%); 
+            --purple-primary: #7c3aed; 
+            --text-dark: #1e293b; 
+            --text-muted: #64748b; 
+            --card-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.05); 
+        }
+
+        body { background-color: var(--body-bg); color: var(--text-dark); font-family: 'Plus Jakarta Sans', sans-serif; overflow-x: hidden; }
+        .blob { position: fixed; width: 500px; height: 500px; background: var(--purple-primary); filter: blur(120px); opacity: 0.06; z-index: -1; border-radius: 50%; }
+        
+        /* Sidebar Consistency */
+        .sidebar { width: 280px; height: 100vh; background: var(--glass-bg); backdrop-filter: blur(15px); position: fixed; padding: 2.5rem 1.5rem; border-right: 1px solid rgba(255,255,255,0.3); z-index: 1000; }
+        .nav-link { color: var(--text-muted); padding: 1rem 1.2rem; border-radius: 16px; margin-bottom: 0.8rem; transition: all 0.4s ease; display: flex; align-items: center; font-weight: 600; text-decoration: none; }
+        .nav-link.active { background: var(--accent-gradient); color: white !important; box-shadow: 0 10px 20px rgba(124, 58, 237, 0.2); }
+        .main-content { margin-left: 280px; padding: 3rem; display: flex; flex-direction: column; align-items: center; }
+
+        /* --- 3D FLIP CARD DESIGN --- */
+        .flip-card {
+            background-color: transparent;
+            width: 450px;
+            height: 280px;
+            perspective: 1000px;
+            cursor: pointer;
+            margin-bottom: 2rem;
+        }
+
+        .flip-card-inner {
+            position: relative;
+            width: 100%;
+            height: 100%;
+            text-align: left;
+            transition: transform 0.8s cubic-bezier(0.4, 0, 0.2, 1);
+            transform-style: preserve-3d;
+        }
+
+        .flip-card:hover .flip-card-inner { transform: rotateY(180deg); }
+
+        .card-front, .card-back {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            -webkit-backface-visibility: hidden;
+            backface-visibility: hidden;
+            border-radius: 20px;
+            box-shadow: 0 15px 35px rgba(0,0,0,0.1);
+            overflow: hidden;
+        }
+
+        /* Front Side - Formal Layout */
+        .card-front {
+            background: white;
+            border: 1px solid #e2e8f0;
+            color: var(--text-dark);
+            display: flex;
+            flex-direction: column;
+        }
+
+        .card-header-strip {
+            height: 60px;
+            background: var(--accent-gradient);
+            padding: 10px 25px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            color: white;
+        }
+
+        .card-body-formal {
+            padding: 20px 25px;
+            display: flex;
+            gap: 20px;
+        }
+
+        .photo-box {
+            width: 100px;
+            height: 100px;
+            border: 2px solid #f1f5f9;
+            border-radius: 8px;
+            object-fit: cover;
+        }
+
+        /* Back Side */
+        .card-back {
+            background: #1e293b;
+            color: white;
+            transform: rotateY(180deg);
+            padding: 25px;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+        }
+
+        .mag-stripe {
+            height: 45px;
+            background: #000;
+            width: 115%;
+            margin-left: -25px;
+            margin-top: 10px;
+        }
+
+        .text-gradient { background: var(--accent-gradient); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
+        
+        .btn-download {
+            background: white;
+            border: 1px solid #e2e8f0;
+            padding: 10px 25px;
+            border-radius: 50px;
+            font-weight: 700;
+            transition: 0.3s;
+            box-shadow: var(--card-shadow);
+        }
+        .btn-download:hover { background: var(--purple-primary); color: white; transform: translateY(-2px); }
+
+    </style>
+</head>
+<body>
+
+    <div class="blob" style="top: -100px; right: -100px;"></div>
+    
+    <div class="sidebar">
+        <h4 class="fw-800 text-gradient mb-5 px-3">IMS566</h4>
+        <nav class="nav flex-column">
+            <a class="nav-link" href="dashboard.html"><i class="fas fa-compass me-2"></i><span>Dashboard</span></a>
+            <a class="nav-link" href="profile.html"><i class="fas fa-user-astronaut me-2"></i><span>Profile</span></a>
+            <a class="nav-link" href="courses.html"><i class="fas fa-layer-group me-2"></i><span>My Courses</span></a>
+            <a class="nav-link active" href="student-card.html"><i class="fas fa-id-card-clip me-2"></i><span>Student Card</span></a>
+            <hr><a class="nav-link text-danger" href="index.html"><i class="fas fa-power-off me-2"></i><span>Logout</span></a>
+        </nav>
+    </div>
+
+    <div class="main-content">
+        <header class="text-center mb-5">
+            <h1 class="fw-800 mb-1">Digital <span class="text-gradient">Identification</span></h1>
+            <p class="text-muted">Hover to flip the card and see more details.</p>
+        </header>
+
+        <div class="flip-card" id="studentCardContainer">
+            <div class="flip-card-inner">
+                
+                <div class="card-front" id="cardFront">
+                    <div class="card-header-strip">
+                        <div>
+                            <p class="mb-0 fw-800 small">FAUGET UNIVERSITY</p>
+                            <p class="mb-0 x-small fw-bold" style="font-size: 0.6rem; opacity: 0.9;">Student Identification Card</p>
+                        </div>
+                        <i class="fas fa-university"></i>
+                    </div>
+                    <div class="card-body-formal">
+                        <img src="images/sarah pic.jpg" class="photo-box" alt="Sarah">
+                        <div>
+                            <p class="text-muted fw-bold mb-1" style="font-size: 0.65rem; letter-spacing: 1px;">FULL NAME</p>
+                            <h5 class="fw-800 mb-3">SARAH FARINA BINTI SUHAIMI</h5>
+                            
+                            <p class="text-muted fw-bold mb-1" style="font-size: 0.65rem; letter-spacing: 1px;">STUDENT ID</p>
+                            <p class="fw-bold mb-3">2025177839</p>
+
+                            <p class="text-muted fw-bold mb-1" style="font-size: 0.65rem; letter-spacing: 1px;">PROGRAMME</p>
+                            <p class="fw-bold small mb-0">Sarjana Muda Sains Maklumat (Kepujian) | Pengurusan Sistem Maklumat</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="card-back">
+                    <div class="mag-stripe"></div>
+                    <div class="px-2">
+                        <p class="fw-bold mb-2" style="font-size: 0.7rem;">TERMS & CONDITIONS</p>
+                        <p style="font-size: 0.55rem; line-height: 1.4; opacity: 0.8;">
+                            1. This card is non-transferable and remains property of University.<br>
+                            2. Loss must be reported immediately to the campus security.<br>
+                            3. Use of this card implies agreement to University regulations.
+                        </p>
+                    </div>
+                    <div class="d-flex justify-content-between align-items-end px-2">
+                        <img src="https://api.qrserver.com/v1/create-qr-code/?size=100x100&data=202517739" style="width: 50px; background: white; padding: 3px; border-radius: 5px;">
+                        <div class="text-end">
+                            <p class="mb-0 fw-bold" style="font-size: 0.6rem;">VALID UNTIL</p>
+                            <p class="mb-0 fw-800" style="color: #fbbf24;">DEC 2026</p>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+
+        <div class="d-flex gap-3">
+            <button class="btn btn-download" onclick="downloadPDF()">
+                <i class="fas fa-file-pdf me-2 text-danger"></i>Download PDF
+            </button>
+        </div>
+
+        <footer class="mt-5 text-center text-muted small">
+            &copy; 2025 Student Portal Prototype | Verified Academic Identity
+        </footer>
+    </div>
+
+    <script>
+        function downloadPDF() {
+            const element = document.getElementById('cardFront');
+            const options = {
+                margin: 1,
+                filename: 'Sarah_Suahimi_StudentID.pdf',
+                image: { type: 'jpeg', quality: 0.98 },
+                html2canvas: { scale: 3, useCORS: true },
+                jsPDF: { unit: 'in', format: 'letter', orientation: 'portrait' }
+            };
+            
+            // New Promise-based usage:
+            html2pdf().set(options).from(element).save();
+        }
+    </script>
+
+</body>
+</html>

@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Academic Courses | IMS566</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    
+    <style>
+        :root { 
+            --glass-bg: rgba(255, 255, 255, 0.85);
+            --body-bg: #f8fafc; 
+            --accent-gradient: linear-gradient(135deg, #7c3aed 0%, #6366f1 100%);
+            --purple-primary: #7c3aed;
+            --purple-soft: #f5f3ff;
+            --text-dark: #1e293b;
+            --text-muted: #64748b;
+            --card-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.08);
+        }
+
+        body { 
+            background: linear-gradient(120deg, #fdfbfb 0%, #ebedee 100%);
+            color: var(--text-dark); 
+            font-family: 'Plus Jakarta Sans', sans-serif; 
+            min-height: 100vh;
+        }
+
+        /* Decorative Background Blobs */
+        .bg-blob { position: fixed; z-index: -1; filter: blur(100px); border-radius: 50%; opacity: 0.12; }
+        .blob-1 { width: 500px; height: 500px; background: #7c3aed; top: -100px; right: -100px; }
+        .blob-2 { width: 400px; height: 400px; background: #6366f1; bottom: 10%; left: 20%; }
+
+        /* Sidebar */
+        .sidebar { width: 280px; height: 100vh; background: var(--glass-bg); backdrop-filter: blur(20px); position: fixed; padding: 2.5rem 1.5rem; border-right: 1px solid rgba(255,255,255,0.5); z-index: 1000; }
+        .nav-link { color: var(--text-muted); padding: 1rem 1.2rem; border-radius: 16px; margin-bottom: 0.8rem; transition: 0.4s; display: flex; align-items: center; font-weight: 600; text-decoration: none; }
+        .nav-link:hover { background: white; color: var(--purple-primary); transform: translateX(5px); }
+        .nav-link.active { background: var(--accent-gradient); color: white !important; box-shadow: 0 10px 20px rgba(124, 58, 237, 0.2); }
+        
+        .main-content { margin-left: 280px; padding: 3rem; }
+
+        /* Course Summary Cards */
+        .stat-card {
+            background: white; border-radius: 20px; padding: 1.5rem;
+            border: 1px solid rgba(255,255,255,0.7); box-shadow: var(--card-shadow);
+            display: flex; align-items: center; gap: 15px;
+        }
+        .icon-circle {
+            width: 50px; height: 50px; border-radius: 15px;
+            display: flex; align-items: center; justify-content: center;
+            font-size: 1.2rem; background: var(--purple-soft); color: var(--purple-primary);
+        }
+
+        /* The Main Course Table */
+        .aesthetic-card { 
+            background: white; border-radius: 28px; padding: 2rem; 
+            border: 1px solid rgba(255,255,255,0.7); box-shadow: var(--card-shadow);
+        }
+
+        .course-table { width: 100%; vertical-align: middle; }
+        .course-table thead th { 
+            background: #f8fafc; padding: 1rem; color: var(--text-muted); 
+            font-size: 0.75rem; text-transform: uppercase; letter-spacing: 1px;
+            border-radius: 10px;
+        }
+        .course-table tbody tr { border-bottom: 1px solid #f1f5f9; transition: 0.3s; }
+        .course-table tbody tr:hover { background: #fdfbff; transform: scale(1.005); }
+        .course-table td { padding: 1.5rem 1rem; }
+
+        .progress { height: 8px; border-radius: 10px; background: #e2e8f0; margin-top: 8px; }
+        .progress-bar { border-radius: 10px; background: var(--accent-gradient); }
+
+        .badge-enrolled { background: #dcfce7; color: #166534; padding: 6px 12px; border-radius: 10px; font-size: 0.7rem; font-weight: 800; }
+        .badge-completed { background: #f3f4f6; color: #4b5563; padding: 6px 12px; border-radius: 10px; font-size: 0.7rem; font-weight: 800; }
+
+        .btn-classroom {
+            background: white; border: 1.5px solid var(--purple-primary); color: var(--purple-primary);
+            padding: 8px 16px; border-radius: 12px; font-weight: 700; font-size: 0.8rem; transition: 0.3s;
+        }
+        .btn-classroom:hover { background: var(--accent-gradient); color: white; border-color: transparent; }
+
+        .text-gradient { background: var(--accent-gradient); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
+    </style>
+</head>
+<body>
+
+    <div class="bg-blob blob-1"></div>
+    <div class="bg-blob blob-2"></div>
+
+    <div class="sidebar">
+        <h4 class="fw-800 text-gradient mb-5 px-3">IMS566</h4>
+        <nav class="nav flex-column">
+            <a class="nav-link" href="dashboard.html"><i class="fas fa-compass me-2"></i><span>Dashboard</span></a>
+            <a class="nav-link" href="profile.html"><i class="fas fa-user-astronaut me-2"></i><span>Profile</span></a>
+            <a class="nav-link active" href="courses.html"><i class="fas fa-layer-group me-2"></i><span>My Courses</span></a>
+            <a class="nav-link" href="student-card.html"><i class="fas fa-id-card-clip me-2"></i><span>Student Card</span></a>
+            <hr><a class="nav-link text-danger" href="index.html"><i class="fas fa-power-off me-2"></i><span>Logout</span></a>
+        </nav>
+    </div>
+
+    <div class="main-content">
+        <div class="d-flex justify-content-between align-items-center mb-5">
+            <div>
+                <h1 class="fw-800 mb-1">My <span class="text-gradient">Enrolment</span></h1>
+                <p class="text-muted fw-600">Semester October 2025 - February 2026</p>
+            </div>
+            <div class="dropdown">
+                <button class="btn btn-white bg-white shadow-sm dropdown-toggle fw-700 px-4 py-2" style="border-radius: 15px;">
+                    Semester 5
+                </button>
+            </div>
+        </div>
+
+        <div class="row g-4 mb-5">
+            <div class="col-md-4">
+                <div class="stat-card">
+                    <div class="icon-circle"><i class="fas fa-book-open"></i></div>
+                    <div>
+                        <h4 class="fw-800 mb-0">06</h4>
+                        <small class="text-muted fw-bold">TOTAL COURSES</small>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-4">
+                <div class="stat-card">
+                    <div class="icon-circle"><i class="fas fa-star"></i></div>
+                    <div>
+                        <h4 class="fw-800 mb-0">18</h4>
+                        <small class="text-muted fw-bold">TOTAL CREDITS</small>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-4">
+                <div class="stat-card">
+                    <div class="icon-circle"><i class="fas fa-clock"></i></div>
+                    <div>
+                        <h4 class="fw-800 mb-0">24h</h4>
+                        <small class="text-muted fw-bold">WEEKLY HOURS</small>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="aesthetic-card">
+            <div class="table-responsive">
+                <table class="table course-table">
+                    <thead>
+                        <tr>
+                            <th style="width: 15%;">Course Code</th>
+                            <th style="width: 40%;">Course Description</th>
+                            <th style="width: 25%;">Learning Progress</th>
+                            <th style="width: 20%;" class="text-center">Status / Action</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><span class="fw-800 text-primary">IMS566</span></td>
+                            <td>
+                                <div class="fw-800 mb-1">Advanced Web Design & Development</div>
+                                <small class="text-muted">Faculty of Info. Management | Credit: 3</small>
+                            </td>
+                            <td>
+                                <div class="d-flex justify-content-between small fw-bold mb-1">
+                                    <span>Syllabus Covered</span>
+                                    <span>75%</span>
+                                </div>
+                                <div class="progress">
+                                    <div class="progress-bar" style="width: 75%"></div>
+                                </div>
+                            </td>
+                            <td class="text-center">
+                                <span class="badge-enrolled mb-3 d-inline-block">ENROLLED</span><br>
+                                <button class="btn btn-classroom">Enter Class</button>
+                            </td>
+                        </tr>
+
+                        <tr>
+                            <td><span class="fw-800 text-primary">IMC520</span></td>
+                            <td>
+                                <div class="fw-800 mb-1">Content Management Systems</div>
+                                <small class="text-muted">Faculty of Info. Management | Credit: 3</small>
+                            </td>
+                            <td>
+                                <div class="d-flex justify-content-between small fw-bold mb-1">
+                                    <span>Syllabus Covered</span>
+                                    <span>40%</span>
+                                </div>
+                                <div class="progress">
+                                    <div class="progress-bar" style="width: 40%"></div>
+                                </div>
+                            </td>
+                            <td class="text-center">
+                                <span class="badge-enrolled mb-3 d-inline-block">ENROLLED</span><br>
+                                <button class="btn btn-classroom">Enter Class</button>
+                            </td>
+                        </tr>
+
+                        <tr>
+                            <td><span class="fw-800 text-muted">IMS456</span></td>
+                            <td>
+                                <div class="fw-800 mb-1 text-muted">Database Management Systems</div>
+                                <small class="text-muted">Faculty of Info. Management | Credit: 3</small>
+                            </td>
+                            <td>
+                                <div class="d-flex justify-content-between small fw-bold mb-1">
+                                    <span>Final Grade: A</span>
+                                    <span>100%</span>
+                                </div>
+                                <div class="progress">
+                                    <div class="progress-bar bg-secondary" style="width: 100%; opacity: 0.3;"></div>
+                                </div>
+                            </td>
+                            <td class="text-center">
+                                <span class="badge-completed mb-3 d-inline-block">COMPLETED</span><br>
+                                <button class="btn btn-classroom disabled" style="opacity: 0.5;">Archive</button>
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+
+</body>
+</html>
